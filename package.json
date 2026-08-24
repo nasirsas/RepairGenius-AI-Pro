@@ -1,0 +1,31 @@
+{
+  "name": "fixmaster-ai",
+  "version": "1.0.0",
+  "description": "FixMaster AI - Global GSM Repair Assistant by GSMHTEAM",
+  "main": "FixMasterAI.js",
+  "author": "GSMHTEAM",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0"
+  },
+  "devDependencies": {
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.gsmhteam.fixmasterai",
+    "productName": "FixMaster AI",
+    "files": ["FixMasterAI.js", "package.json"],
+    "directories": { "output": "dist" },
+    "win": { "target": ["nsis", "portable"] },
+    "mac": { "target": ["dmg"] },
+    "linux": { "target": ["AppImage", "deb"] }
+  }
+}
